@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Libro de Nuestra Alianza - Edición Final Completa</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400;1,600&family=Montserrat:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --paper: #FCFAF7;
+            --ink: #3D3A38;
+            --gold: #B48D5E;
+            --clay: #D68C72;
+            --soft-rose: #F4EAE6;
+            --bible-bg: #F9F4EE;
+        }
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #F1ECE7;
+            color: var(--ink);
+            background-image: url("https://www.transparenttextures.com/patterns/creampaper.png");
+            overflow-x: hidden;
+        }
+        .serif { font-family: 'Cormorant Garamond', serif; }
+        
+        .book-container {
+            background-color: var(--paper);
+            box-shadow: 0 50px 100px rgba(0,0,0,0.1);
+            border: 1px solid rgba(180, 141, 94, 0.15);
+            background-image: linear-gradient(to right, rgba(0,0,0,0.02) 0%, transparent 5%, transparent 95%, rgba(0,0,0,0.02) 100%);
+        }
+
+        .tab-active {
+            color: var(--gold);
+            border-bottom: 3px solid var(--gold);
+            font-weight: 700;
+        }
+
+        .step-pill.active {
+            background-color: var(--gold);
+            color: white;
+            box-shadow: 0 4px 10px rgba(180, 141, 94, 0.3);
+        }
+
+        .answer-area {
+            background-image: radial-gradient(#d1d1d1 0.5px, transparent 0.5px);
+            background-size: 20px 20px;
+            background-color: #fff;
+            border-radius: 2rem;
+            border: 1px solid #eee;
+        }
+
+        .bible-box {
+            background-color: var(--bible-bg);
+            border-radius: 1.5rem;
+            border-left: 6px solid var(--gold);
+            position: relative;
+            padding: 2.5rem;
+        }
+
+        .schema-card {
+            background-color: #fff;
+            border: 1px solid #f0f0f0;
+            border-radius: 1.5rem;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.03);
+            transition: all 0.3s ease;
+        }
+
+        .watercolor-blob {
+            position: absolute;
+            width: 700px;
+            height: 700px;
+            background: radial-gradient(circle, rgba(214, 140, 114, 0.04) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .fade-in { animation: fadeIn 0.8s ease-out forwards; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="p-2 md:p-8">
+
+    <div class="max-w-6xl mx-auto relative">
+        <div class="watercolor-blob -top-40 -left-40"></div>
+        <div class="watercolor-blob -bottom-40 -right-40"></div>
+
+        <!-- Portada del Libro -->
+        <header class="text-center mb-12 pt-8 z-10 relative">
+            <div class="flex justify-center mb-6">
+                <div class="w-16 h-px bg-gold/20 self-center"></div>
+                <div class="mx-4 bg-white p-4 rounded-full shadow-md">
+                    <i data-lucide="book-heart" class="text-gold w-8 h-8"></i>
+                </div>
+                <div class="w-16 h-px bg-gold/20 self-center"></div>
+            </div>
+            <h1 class="serif text-5xl md:text-7xl font-bold italic text-stone-800 tracking-tight">Nuestra Alianza</h1>
+            <p class="text-stone-400 text-[10px] tracking-[0.5em] uppercase mt-6 font-bold">Bloque III · Memorias, Palabra y Síntesis Final 🕊️</p>
+        </header>
+
+        <!-- Navegación de Encuentros -->
+        <nav class="flex overflow-x-auto no-scrollbar justify-start md:justify-center gap-6 mb-10 border-b border-stone-100 pb-2 z-10 relative">
+            <button onclick="navEnc(13)" id="t-13" class="tab-enc px-4 py-4 text-[11px] uppercase tracking-widest transition-all">13. Misión</button>
+            <button onclick="navEnc(14)" id="t-14" class="tab-enc px-4 py-4 text-[11px] uppercase tracking-widest transition-all">14. ADN</button>
+            <button onclick="navEnc(15)" id="t-15" class="tab-enc px-4 py-4 text-[11px] uppercase tracking-widest transition-all">15. Futuro</button>
+            <button onclick="navEnc(16)" id="t-16" class="tab-enc px-4 py-4 text-[11px] uppercase tracking-widest transition-all">16. Votos</button>
+            <button onclick="navEnc(17)" id="t-17" class="tab-enc px-4 py-4 text-[11px] uppercase tracking-widest transition-all">17. Piel</button>
+            <button onclick="navEnc(18)" id="t-18" class="tab-enc px-4 py-4 text-[11px] uppercase tracking-widest transition-all">18. Hogar</button>
+            <button onclick="navEnc(19)" id="t-19" class="tab-enc px-4 py-4 text-[11px] uppercase tracking-widest transition-all font-black text-rose-500">✨ Síntesis</button>
+        </nav>
+
+        <div class="book-container rounded-[3.5rem] overflow-hidden flex flex-col md:flex-row min-h-[900px] z-10 relative border-l-[12px] border-stone-200/50">
+            
+            <!-- Índice de Sesiones -->
+            <aside class="w-full md:w-72 bg-stone-50/50 p-10 border-r border-stone-100 flex flex-col">
+                <div class="mb-12">
+                    <span id="label-enc" class="text-[10px] font-black text-stone-300 uppercase tracking-widest block mb-2">Capítulo</span>
+                    <h2 id="title-enc" class="serif text-3xl italic font-bold text-stone-700 leading-tight">Nuestra Misión</h2>
+                </div>
+                
+                <div class="flex flex-col gap-6" id="step-nav">
+                    <!-- Dinámico -->
+                </div>
+
+                <div class="mt-auto pt-10">
+                    <div class="p-6 bg-white/60 rounded-3xl border border-stone-100 text-center">
+                        <i data-lucide="feather" class="w-5 h-5 text-gold/30 mx-auto mb-3"></i>
+                        <p class="serif italic text-[11px] text-stone-400 leading-tight">Cada palabra es un compromiso de amor.</p>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Página del Libro -->
+            <main class="flex-1 p-8 md:p-16 flex flex-col fade-in overflow-y-auto no-scrollbar" id="content-main">
+                <!-- Se llena mediante JavaScript -->
+            </main>
+        </div>
+
+        <footer class="mt-16 text-center text-stone-400 pb-20">
+            <p class="serif italic text-2xl tracking-wide">Dos vidas, una sola roca, un camino eterno 🍃</p>
+        </footer>
+    </div>
+
+    <script>
+        let currentEnc = 13;
+        let currentStep = 0;
+
+        const steps = ["Disponer", "Presentar", "Ver", "Juzgar", "Actuar", "Concluir"];
+        const stepIcons = ["hand-heart", "book-open", "eye", "scroll-text", "zap", "check-circle"];
+
+        const database = {
+            13: {
+                title: "¿Qué se espera de nosotros?",
+                label: "Misión",
+                sessions: [
+                    { q: "¿Cómo nos disponemos para este momento?", r: "Tomamos un café en calma y regalamos tres minutos al silencio total. Al rezar la invocación al Espíritu Santo, sentimos algo que nos cambió la perspectiva: no venimos a cumplir una tarea, venimos a escuchar una invitación personal. No somos empleados de una institución, somos hijos amados llamados a ser signo de Su ternura en el mundo cotidiano. ☕✨", s: null },
+                    { q: "¿Qué peso tiene nuestro Sí ante el mundo y la fe?", r: "Hablamos de que nuestra unión tiene un peso sagrado y jurídico. ⚖️ El matrimonio es una íntima comunidad de vida y amor que genera derechos y deberes reales. La familia tiene la misión de custodiar el amor para que nunca se apague, revelarlo a quienes dudan y comunicarlo a través de la alegría de nuestro propio hogar.", s: "<div class='schema-card p-6 text-center'><p class='text-[10px] uppercase font-black mb-4 text-gold tracking-widest italic'>Misión de la Familia</p><div class='grid grid-cols-2 gap-4 text-[10px] font-bold'><div class='p-3 bg-stone-50 rounded-xl border border-stone-100'>Custodiar el Amor</div><div class='p-3 bg-stone-50 rounded-xl border border-stone-100'>Revelar la Verdad</div><div class='p-3 bg-stone-50 rounded-xl border border-stone-100'>Comunicar Alegría</div><div class='p-3 bg-stone-50 rounded-xl border border-stone-100'>Servir a la Vida</div></div></div>" },
+                    { q: "¿Qué creen los demás que será nuestro matrimonio?", r: "Vemos que mucha gente ve el matrimonio como un contrato frío o temporal de intercambio de servicios. Nosotros elegimos la Alianza. 💍 Queremos que nuestro hogar sea un refugio real para nuestros padres, hermanos y amigos. Nuestra casa será el lugar donde todos se sientan siempre amados y escuchados.", s: null },
+                    { q: "¿Qué nos enseña la historia de Tobías 8?", r: "La oración de Tobías nos conmovió. No nos unimos por satisfacer pasiones pasajeras, sino para fundar una familia que bendiga a Dios en todo momento. 🙏 Esta palabra nos dice que nuestro amor no es solo para nosotros dos, sino un proyecto que nace del corazón del Creador.", s: "<div class='bible-box mb-8'><i data-lucide='quote' class='absolute top-4 left-4 text-gold/10 w-16 h-16'></i><p class='serif italic text-2xl text-stone-600 mb-6'>Señor, no me uno a mi hermana por satisfacer mis pasiones, sino con la intención de fundar una familia que bendiga Tu nombre. (Tobías 8, 4b-8)</p><h4 class='text-[10px] font-black uppercase text-gold tracking-widest mb-3 flex items-center gap-2'><i data-lucide='flame' class='w-3 h-3'></i> Reflexión de la Palabra</h4><p class='text-sm leading-relaxed text-stone-500'>Nuestra unión física y espiritual es un acto de adoración. Dios bendice nuestra alcoba porque está puesta para Su gloria.</p></div>" },
+                    { q: "¿Cuál será nuestra misión social como pareja?", r: "Nuestra casa tendrá las puertas abiertas. 🏠 Decidimos ser luz en nuestras profesiones, trabajando con integridad, y ser testigos vivos de que la fidelidad es hermosa y posible. No queremos ser un matrimonio cerrado en sí mismo.", s: null },
+                    { q: "¿Con qué nos quedamos hoy al cerrar el cuaderno?", r: "Con mucha esperanza. Nos dimos cuenta de que nuestra misión ya empezó cada vez que decidimos cuidarnos y priorizarnos por encima de lo urgente. Estamos listos. ✨", s: null }
+                ]
+            },
+            14: {
+                title: "Nuestro ADN Matrimonial",
+                label: "Identidad",
+                sessions: [
+                    { q: "¿Quiénes somos cuando nos unimos en uno solo?", r: "Ya no somos dos planes aparte, somos un solo Nosotros. 🤝 Nuestra identidad es la de una pareja redimida, que sabe que su fuerza viene de Cristo que los une en una Alianza inquebrantable.", s: null },
+                    { q: "¿Cuáles son los pilares innegociables de nuestra casa?", r: "La fidelidad, la totalidad, la exclusividad y la fecundidad. 🕯️ Estos pilares son los muros que protegen nuestro tesoro. Nos damos todo, sin reservas.", s: "<div class='schema-card p-8'><div class='flex justify-between gap-2 text-[10px] font-black text-center'><div class='flex-1 p-3 bg-rose-50 rounded-2xl'>Totalidad<br>❤️</div><div class='flex-1 p-3 bg-orange-50 rounded-2xl'>Fidelidad<br>🛡️</div><div class='flex-1 p-3 bg-amber-50 rounded-2xl'>Exclusividad<br>🔒</div><div class='flex-1 p-3 bg-green-50 rounded-2xl'>Fecundidad<br>🌱</div></div></div>" },
+                    { q: "¿Qué revela nuestro análisis FODA real?", r: "Nuestra risa constante y nuestra fe son fortalezas invencibles. Pero mi impaciencia y tu tendencia al silencio cuando te estresas son las debilidades que vamos a abrazar con ternura. 🌋 Aprenderemos a hablar antes de que el silencio se vuelva un muro.", s: "<div class='grid grid-cols-2 gap-4 mt-8'><div class='bg-white border p-4 rounded-3xl text-[10px] shadow-sm'><strong class='text-gold uppercase block mb-1'>Fortalezas</strong>Fe y Risa</div><div class='bg-white border p-4 rounded-3xl text-[10px] shadow-sm'><strong class='text-gold uppercase block mb-1'>Oportunidades</strong>Amigos en la fe</div><div class='bg-white border p-4 rounded-3xl text-[10px] shadow-sm'><strong class='text-gold uppercase block mb-1'>Debilidades</strong>Impaciencia</div><div class='bg-white border p-4 rounded-3xl text-[10px] shadow-sm'><strong class='text-gold uppercase block mb-1'>Amenazas</strong>Rutina</div></div>" },
+                    { q: "¿Qué nos enseña San Pablo sobre ser esposos?", r: "San Pablo nos recuerda que el amor es el vínculo de la perfección. Ser esposos es reflejar cómo Cristo ama a Su Iglesia. 💒 Nuestra identidad es algo que recibimos como don para vivirlo con sacrificio cada día.", s: "<div class='bible-box'><p class='serif italic text-2xl text-stone-600 mb-6'>Maridos, amad a vuestras mujeres, así como Cristo amó a la iglesia... (Efesios 5, 25)</p><h4 class='text-[10px] font-black uppercase text-gold tracking-widest mb-3 italic'>Reflexión de la Palabra</h4><p class='text-sm leading-relaxed text-stone-500'>Nuestra identidad es el servicio. No nos casamos para ser servidos, sino para entregarnos el uno al otro imitando el amor de Jesús.</p></div>" },
+                    { q: "¿Cuál es el lema que nos identifica?", r: "Elegimos este: En esta casa se ama fuerte y se perdona rápido. 🚩 Queremos que nuestra cultura familiar huela a hospitalidad y a una presencia real que haga sentir a todos bienvenidos.", s: null },
+                    { q: "¿Qué gratitud le entregamos hoy al Señor?", r: "Te entregamos nuestras fragilidades. Que nuestro amor sea siempre joven, capaz de llorar sin vergüenza y reír sin razón aparente. 🕊️", s: null }
+                ]
+            },
+            15: {
+                title: "Nuestro Horizonte Común",
+                label: "Horizonte",
+                sessions: [
+                    { q: "¿Cómo nos imaginamos dentro de muchos años?", r: "Nos vemos viejitos, caminando juntos, con la misma complicidad en la mirada. 🌅 El horizonte no nos asusta porque sabemos que vamos en la dirección correcta, tomados de Su mano.", s: null },
+                    { q: "¿Cuál es nuestro proyecto de vida real para el día a día?", r: "Priorizaremos la mesa compartida y el diálogo sin celulares. 📵 Queremos que nuestra intimidad emocional sea tan fuerte como nuestra intimidad física.", s: null },
+                    { q: "¿Qué es lo que más nos da miedo del futuro?", r: "Nos asusta que el cansancio diario nos robe el brillo que tenemos hoy. Pero decidimos que las tormentas nos encontrarán siempre abrazados y orando juntos. ☁️", s: null },
+                    { q: "¿Qué seguridad nos da la Palabra de Mateo 7?", r: "Saber que Jesús es la Roca nos quita el peso de tener que ser perfectos. ⛵ Él sostiene nuestra casa si nosotros nos esforzamos por ser fieles en lo pequeño cada día.", s: "<div class='bible-box'><p class='serif italic text-2xl text-stone-600 mb-6'>Cualquiera, pues, que me oye estas palabras, y las hace, le compararé a un hombre prudente, que edificó su casa sobre la roca. (Mateo 7, 24)</p><h4 class='text-[10px] font-black uppercase text-gold tracking-widest mb-3 italic'>Reflexión de la Palabra</h4><p class='text-sm leading-relaxed text-stone-500'>Nuestra roca es la obediencia a Su voz. Cuando lleguen los vientos de la vida, nuestra casa no caerá porque el Arquitecto es Dios.</p></div>" },
+                    { q: "¿A qué compromisos sagrados nos pactamos hoy?", r: "Pactamos: Orar 5 minutos juntos al acostarnos, Misa dominical prioritaria y un domingo al mes de tiempo sagrado sin pantallas. 📅 La oración será el aire que respire nuestra casa.", s: "<div class='schema-card p-10 text-center'><p class='text-[10px] uppercase font-black mb-6 text-gold tracking-widest italic'>Pactos de Vida Sagrada</p><div class='space-y-4 text-[13px] font-bold'><div class='p-3 bg-stone-50 rounded-2xl'>🙏 Orar 5 min juntos cada noche</div><div class='p-3 bg-stone-50 rounded-2xl'>⛪ Misa Dominical prioritaria</div><div class='p-3 bg-stone-50 rounded-2xl'>📵 Domingo sagrado sin pantallas</div></div></div>" },
+                    { q: "¿Estamos listos para este gran viaje?", r: "Sí. No tenemos todas las respuestas, pero nos tenemos el uno al otro y tenemos a Dios como guía. ¡Vámonos juntos! 👣", s: null }
+                ]
+            },
+            16: {
+                title: "Nuestros Compromisos",
+                label: "Votos",
+                sessions: [
+                    { q: "¿Qué significa decir Sí para siempre?", r: "Significa una libertad inmensa. 🕊️ Elegimos amarnos cada día de nuestra existencia. Nuestro Sí es una decisión consciente que renovaremos cada mañana al despertar con un beso.", s: null },
+                    { q: "¿Cómo viviremos la fidelidad en los días de tormenta?", r: "Prometo que mis manos no te soltarán cuando lleguen los días grises o la enfermedad. ⛈️ Ser fiel es defenderte cuando no estás presente y cuidarte cuando estás débil.", s: null },
+                    { q: "¿Qué nos enseña la lectura de Colosenses 3?", r: "Elegimos revestirnos cada mañana de sentimientos de compasión, bondad y paciencia. 👔 Decidimos que el perdón será el aire que respiremos. No llevaremos cuenta de las ofensas.", s: "<div class='bible-box'><p class='serif italic text-2xl text-stone-600 mb-6'>Vestíos, pues, como escogidos de Dios... de entrañable misericordia, de benignidad... (Colosenses 3, 12)</p><h4 class='text-[10px] font-black uppercase text-gold tracking-widest mb-3 italic'>Reflexión de la Palabra</h4><p class='text-sm leading-relaxed text-stone-500'>Elegimos vestirnos de bondad incluso cuando estamos cansados, porque así nos viste Dios a nosotros cada día.</p></div>" },
+                    { q: "¿Cómo será nuestra comunicación real?", r: "Cada noche: 3 minutos para decir algo que admiramos del otro. 🗣️ En momentos de conflicto: respirar profundo y preguntar: ¿Qué necesitas ahora de mí? Nunca guardaremos rencor más allá del atardecer.", s: "<div class='schema-card p-8 text-center'><p class='text-[10px] uppercase font-black mb-6 text-rose-400 tracking-widest italic'>Protocolo de Paz Diaria</p><div class='grid grid-cols-3 gap-3 text-[11px] font-bold'><div class='p-3 bg-stone-50 rounded-2xl'>Respirar 💨</div><div class='p-3 bg-stone-50 rounded-2xl'>Preguntar ❓</div><div class='p-3 bg-stone-50 rounded-2xl'>Abrazar 🫂</div></div></div>" },
+                    { q: "¿Qué nos prometemos hoy?", r: "Prometo escucharte siempre con el alma, buscar tu alegría antes que la mía propia y ser tu refugio seguro todos los días de mi vida. 📜 Este es nuestro voto sagrado.", s: null },
+                    { q: "¿Qué le pedimos al Señor sobre nuestra palabra?", r: "Danos la gracia de la perseverancia. Que nuestro Amén sea eterno y que nuestro amor nunca deje de ser nuevo y tierno. ✝️", s: null }
+                ]
+            },
+            17: {
+                title: "Nuestra Intimidad",
+                label: "Piel",
+                sessions: [
+                    { q: "¿Cómo miramos nuestro cuerpo?", r: "Es un templo sagrado. 🕯️ Nuestra sexualidad es el lenguaje divino con el que Dios nos permite decirnos te amo con cada caricia. Es tierra sagrada que pisamos con máximo respeto.", s: null },
+                    { q: "¿Qué significa entregarse totalmente?", r: "Significa renovar nuestras promesas en cada abrazo íntimo. 🔥 Viviremos la sexualidad como un don mutuo, nunca como un derecho exigido o egoísta.", s: "<div class='bible-box'><p class='serif italic text-2xl text-stone-600 mb-6'>¡Ponme como un sello sobre tu corazón! Porque el amor es fuerte como la muerte. (Cantar 8, 6)</p><h4 class='text-[10px] font-black uppercase text-gold tracking-widest mb-3 italic'>Reflexión de la Palabra</h4><p class='text-sm leading-relaxed text-stone-500'>Dios bendice el deleite de los esposos porque es el sello carnal de una unión para siempre.</p></div>" },
+                    { q: "¿Cómo cuidaremos la ternura?", r: "Prometemos que la ternura será siempre la puerta de cada encuentro. 🧸 Respetaremos los ritmos, la dignidad y el cansancio del otro con mucha delicadeza.", s: null },
+                    { q: "¿Qué lugar tendrán los hijos?", r: "Si Dios nos los da: los educaremos en la fe y el respeto. 👶 Si no: amaremos con la misma generosidad a través de otras formas de paternidad espiritual que den vida al mundo.", s: null },
+                    { q: "¿Cómo santificaremos nuestra unión?", r: "Acordamos que antes de cada encuentro habrá un momento de silencio y gratitud juntos frente a Dios. ✨ Dar gracias por tenernos santificará nuestro abrazo.", s: "<div class='schema-card p-10 flex flex-col items-center bg-rose-50/20'><div class='w-16 h-16 rounded-full bg-white shadow-md flex items-center justify-center text-rose-400 mb-4'><i data-lucide='heart-handshake'></i></div><p class='serif text-2xl font-bold'>El Abrazo Sagrado</p><p class='text-[10px] uppercase mt-2 tracking-widest text-stone-400 font-black'>Silencio · Gratitud · Entrega</p></div>" },
+                    { q: "¿Qué gratitud sentimos hoy por el otro?", r: "Gracias Señor por la belleza que pusiste en mi pareja. Gracias por permitirnos ser una sola carne. Bendice nuestros deseos para que siempre nos lleven a Ti. 🌹", s: null }
+                ]
+            },
+            18: {
+                title: "Nuestra Cultura de Hogar",
+                label: "Hogar",
+                sessions: [
+                    { q: "¿Cómo será el espíritu de nuestra casa?", r: "Queremos una casa donde se respire paz y risas. 🏠 Un santuario donde se pueda llorar sin vergüenza y rezar sin prisa. Nuestra casa será el templo cotidiano de nuestro amor.", s: null },
+                    { q: "¿Qué tradiciones vamos a cultivar?", r: "Celebraremos lo pequeño: cumpleaños y logros cotidianos. 🥧 Mantendremos la casa con orden, belleza y una presencia real que haga sentir a todos que Dios habita aquí.", s: null },
+                    { q: "¿Cuál es nuestra regla de oro innegociable?", r: "Perdonar rápido y pedir perdón primero. 🌙 Pacto innegociable: nunca dormirnos enojados jamás. La humildad será la llave maestra de nuestra puerta.", s: null },
+                    { q: "¿Cómo seremos testigos en el mundo?", r: "Seremos refugio para amigos y familiares que necesiten consuelo. 🥘 Queremos ser testigos de que el amor es posible y es capaz de transformar todo lo que toca.", s: null },
+                    { q: "¿Quién sostiene nuestra casa?", r: "Cristo es nuestra roca firme. 🧱 Nuestra base absoluta es la Palabra de Dios. Si Él edifica nuestra casa, los vientos del mundo no podrán jamás derribarla.", s: "<div class='schema-card p-10 flex flex-col items-center bg-stone-50/30 border-2 border-dashed border-stone-200'><div class='w-20 h-20 border-8 border-gold flex items-center justify-center font-bold text-gold mb-6 text-4xl shadow-lg bg-white rounded-2xl'>†</div><p class='serif text-3xl font-bold text-stone-800 tracking-tight'>CRISTO</p><p class='text-[11px] uppercase tracking-[0.6em] text-gold mt-2 font-black italic'>Nuestra Roca Inamovible</p></div>" },
+                    { q: "¿Cómo cerramos hoy este camino?", r: "Con el corazón rebosante de esperanza. Estás con nosotros, Señor. Estamos listos para el gran Sí del altar y para toda la vida que viene después. ¡Amén! 🕊️", s: null }
+                ]
+            },
+            19: {
+                title: "Síntesis Final y Envío",
+                label: "Síntesis",
+                sessions: [
+                    { q: "¿Qué es lo que más atesoramos de este proceso?", r: "Miramos atrás y vemos cuánto hemos crecido. Atesoramos los momentos de honestidad, las veces que nos pedimos perdón antes de terminar un bloque y la alegría de saber que nuestro amor tiene un propósito gigante. No somos los mismos que empezaron; hoy somos un Nosotros más fuerte. 💎", s: null },
+                    { q: "¿Cuáles son las 4 certezas que nos llevamos?", r: "Nos llevamos la certeza de que el amor es una decisión, que la fidelidad es libertad, que la intimidad es sagrada y que Cristo es el único que puede sostener nuestra casa cuando todo lo demás tiemble. 🛡️", s: "<div class='schema-card p-8 bg-stone-50/50'><div class='grid grid-cols-2 gap-4 text-center'><div class='p-4 bg-white rounded-2xl shadow-sm'><p class='text-xs font-bold'>Amor = Decisión</p></div><div class='p-4 bg-white rounded-2xl shadow-sm'><p class='text-xs font-bold'>Fidelidad = Paz</p></div><div class='p-4 bg-white rounded-2xl shadow-sm'><p class='text-xs font-bold'>Intimidad = Don</p></div><div class='p-4 bg-white rounded-2xl shadow-sm'><p class='text-xs font-bold'>Cristo = Roca</p></div></div></div>" },
+                    { q: "¿Cómo viviremos nuestra misión a partir de hoy?", r: "Viviremos con los ojos abiertos a las necesidades del otro y de los demás. No dejaremos que la rutina nos robe la admiración. Cada día será una oportunidad para renovar nuestra Alianza en los pequeños detalles: el café servido, el abrazo al llegar, la oración nocturna. 🚶‍♂️🚶‍♀️", s: null },
+                    { q: "¿Qué Palabra nos envía al mundo?", r: "Nos envía la Palabra que dice: Amaos los unos a los otros como yo os he amado. No es un amor a nuestra medida, es un amor a la medida de la Cruz: entregado, paciente y eterno. 📖", s: "<div class='bible-box'><p class='serif italic text-2xl text-stone-600 mb-6'>Como el Padre me ha amado, así también yo os he amado; permaneced en mi amor. (Juan 15, 9)</p><h4 class='text-[10px] font-black uppercase text-gold tracking-widest mb-3 italic'>Reflexión Final del Curso</h4><p class='text-sm leading-relaxed text-stone-500'>Permanecer es la clave. Permanecer en Su amor nos permitirá permanecer el uno en el otro. El curso termina, pero nuestra Alianza apenas comienza su vuelo.</p></div>" },
+                    { q: "Oramos con la Litanía del Bloque III", r: "Estás con nosotros en nuestras luchas para que no nos cansemos. Estás con nosotros en nuestras dudas para que no nos detengamos. Estás con nosotros en nuestras caídas para que no nos hundamos. Estás con nosotros para conducirnos al Padre. ¡Estás con nosotros hoy y siempre! 🙏", s: null },
+                    { q: "¿Cuál es nuestra reflexión final de cierre de curso?", r: "Cerramos este libro físico, pero empezamos a escribir el libro real de nuestra vida diaria. Nos vamos con paz, con ilusión y con la certeza de que el Sí que diremos en el altar está respaldado por todo este camino. No tenemos miedo, tenemos amor. ¡Hasta el altar y más allá! ❤️🕊️", s: null }
+                ]
+            }
+        };
+
+        function update() {
+            const e = database[currentEnc];
+            const s = e.sessions[currentStep];
+
+            // UI
+            document.getElementById('label-enc').innerText = e.label;
+            document.getElementById('title-enc').innerText = e.title;
+
+            // Tabs
+            document.querySelectorAll('.tab-enc').forEach(b => {
+                b.classList.remove('tab-active');
+                if (b.id === `t-${currentEnc}`) b.classList.add('tab-active');
+            });
+
+            // Nav lateral
+            const nav = document.getElementById('step-nav');
+            nav.innerHTML = steps.map((name, i) => `
+                <button onclick="navStep(${i})" class="flex items-center gap-4 transition-all group">
+                    <div class="w-9 h-9 rounded-full border border-stone-200 flex items-center justify-center text-[10px] transition-all ${currentStep === i ? 'step-pill active' : 'text-stone-300 group-hover:border-gold'}">
+                        ${i + 1}
+                    </div>
+                    <span class="text-[9px] uppercase tracking-widest ${currentStep === i ? 'text-gold font-bold' : 'text-stone-400'}">${name}</span>
+                </button>
+            `).join('');
+
+            // Content
+            const main = document.getElementById('content-main');
+            main.classList.remove('fade-in');
+            void main.offsetWidth;
+            main.classList.add('fade-in');
+
+            main.innerHTML = `
+                <div class="mb-12">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="h-px w-10 bg-gold opacity-30"></div>
+                        <span class="text-[9px] font-black text-stone-300 uppercase tracking-[0.4em]">${steps[currentStep]}</span>
+                    </div>
+                    <h3 class="serif text-5xl font-bold text-stone-800 italic leading-[1.1] pr-4">${s.q}</h3>
+                    <p class="text-stone-400 italic text-sm mt-5 uppercase tracking-tighter">${e.title}</p>
+                </div>
+
+                <div class="flex-1 space-y-12 overflow-y-auto no-scrollbar pr-2 pb-12">
+                    <div class="answer-area p-10 md:p-16 shadow-md relative overflow-hidden">
+                        <div class="absolute top-0 right-0 p-8 opacity-[0.03]">
+                            <i data-lucide="${stepIcons[currentStep]}" class="w-48 h-48"></i>
+                        </div>
+                        <h4 class="text-[8px] font-black text-gold uppercase tracking-[0.4em] mb-12 flex items-center gap-2">
+                             <i data-lucide="pen-tool" class="w-3 h-3"></i> Nuestra Respuesta Juntos
+                        </h4>
+                        <div class="serif text-[28px] text-stone-700 leading-relaxed font-medium">
+                            ${s.r}
+                        </div>
+                    </div>
+
+                    ${s.s ? `<div class="fade-in pt-4">${s.s}</div>` : ''}
+                </div>
+
+                <div class="mt-auto flex justify-between items-center pt-8 border-t border-stone-100">
+                    <button onclick="move(-1)" class="p-3 text-stone-300 hover:text-stone-600 transition-all ${currentStep === 0 ? 'opacity-0 pointer-events-none' : ''}">
+                        <i data-lucide="chevron-left" class="w-7 h-7"></i>
+                    </button>
+                    
+                    <div class="flex gap-2">
+                        ${[0,1,2,3,4,5].map(i => `<div class="w-1.5 h-1.5 rounded-full ${i === currentStep ? 'bg-gold w-10' : 'bg-stone-100'} transition-all duration-700"></div>`).join('')}
+                    </div>
+
+                    <button onclick="move(1)" class="bg-stone-800 text-white px-12 py-4 rounded-full font-bold text-[10px] uppercase tracking-widest shadow-xl hover:bg-gold transition-all flex items-center gap-3 group">
+                        ${currentStep === 5 ? (currentEnc === 19 ? 'Finalizar Libro' : 'Próximo Capítulo') : 'Continuar'}
+                        <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-all"></i>
+                    </button>
+                </div>
+            `;
+            lucide.createIcons();
+        }
+
+        function navEnc(id) { currentEnc = id; currentStep = 0; update(); }
+        function navStep(id) { currentStep = id; update(); }
+        function move(dir) {
+            if (dir === 1) {
+                if (currentStep < 5) currentStep++;
+                else if (currentEnc < 19) { currentEnc++; currentStep = 0; }
+            } else {
+                if (currentStep > 0) currentStep--;
+            }
+            update();
+        }
+
+        window.onload = update;
+    </script>
+</body>
+</html>
